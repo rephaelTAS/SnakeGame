@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Cobrinha
+GenericName=Snake Game
+Comment=Jogo Snake em Java Swing com múltiplos modos e skins
+Exec=snakegame
+Icon=com.ossobo.SnakeGame
+Terminal=false
+Categories=Game;ArcadeGame;
+StartupNotify=true
+Keywords=snake;cobrinha;jogo;game;arcade;
+X-Flatpak=com.ossobo.SnakeGame

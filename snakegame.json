@@ -1,0 +1,64 @@
+{
+    "app-id": "com.ossobo.SnakeGame",
+    "runtime": "org.freedesktop.Platform",
+    "runtime-version": "23.08",
+    "sdk": "org.freedesktop.Sdk",
+    "command": "snakegame",
+    "finish-args": [
+        "--share=network",
+        "--socket=x11",
+        "--socket=wayland",
+        "--device=dri",
+        "--filesystem=home",
+        "--talk-name=org.freedesktop.portal.Background",
+        "--talk-name=org.freedesktop.portal.Settings"
+    ],
+    "modules": [
+        {
+            "name": "snakegame",
+            "buildsystem": "simple",
+            "build-commands": [
+                "mkdir -p /app/bin",
+                "mkdir -p /app/share/java/com.ossobo.SnakeGame",
+                "mkdir -p /app/share/applications",
+                "mkdir -p /app/share/icons/hicolor/16x16/apps",
+                "mkdir -p /app/share/icons/hicolor/32x32/apps",
+                "mkdir -p /app/share/icons/hicolor/48x48/apps",
+                "mkdir -p /app/share/icons/hicolor/256x256/apps",
+                "mkdir -p /app/share/icons/hicolor/512x512/apps",
+                "mkdir -p /app/share/icons/hicolor/scalable/apps",
+                "mkdir -p /app/share/doc/com.ossobo.SnakeGame",
+                "cp SnakeGame-1.0-SNAPSHOT.jar /app/share/java/com.ossobo.SnakeGame/",
+                "install -Dm755 snakegame.sh /app/bin/snakegame",
+                "install -Dm644 com.ossobo.SnakeGame.desktop /app/share/applications/com.ossobo.SnakeGame.desktop",
+                "install -Dm644 com.ossobo.SnakeGame.png /app/share/icons/hicolor/256x256/apps/com.ossobo.SnakeGame.png",
+                "install -Dm644 com.ossobo.SnakeGame.png /app/share/icons/hicolor/512x512/apps/com.ossobo.SnakeGame.png",
+                "install -Dm644 com.ossobo.SnakeGame.png /app/share/icons/hicolor/16x16/apps/com.ossobo.SnakeGame.png",
+                "install -Dm644 com.ossobo.SnakeGame.svg /app/share/icons/hicolor/scalable/apps/com.ossobo.SnakeGame.svg",
+                "echo 'Cobrinha - Snake Game' > /app/share/doc/com.ossobo.SnakeGame/README"
+            ],
+            "sources": [
+                {
+                    "type": "file",
+                    "path": "target/SnakeGame-1.0-SNAPSHOT.jar"
+                },
+                {
+                    "type": "file",
+                    "path": "flatpak/snakegame.sh"
+                },
+                {
+                    "type": "file",
+                    "path": "flatpak/com.ossobo.SnakeGame.desktop"
+                },
+                {
+                    "type": "file",
+                    "path": "flatpak/com.ossobo.SnakeGame.png"
+                },
+                {
+                    "type": "file",
+                    "path": "flatpak/com.ossobo.SnakeGame.svg"
+                }
+            ]
+        }
+    ]
+}
